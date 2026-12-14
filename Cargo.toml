@@ -1,0 +1,24 @@
+[package]
+name = "cadrs-headless-glb"
+version = "0.2.12-beta"
+edition = "2021"
+description = "Headless CADRS -> official GLB CLI using cadrs_core::glb::write"
+license = "MIT"
+repository = "https://github.com/xitix/cadrs-headless-glb"
+keywords = ["cadrs", "glb", "gltf", "cad", "cli"]
+categories = ["command-line-utilities", "graphics"]
+
+# Pinned to the upstream CADRS revision used by the make3d integration.
+# https://github.com/rvdende/cadrs/commit/b2e8a1c5963bbe3bd665c3ea7fcbb76a8ac886b3
+[dependencies]
+cadrs_kernel = { git = "https://github.com/rvdende/cadrs", rev = "b2e8a1c5963bbe3bd665c3ea7fcbb76a8ac886b3" }
+cadrs_core = { git = "https://github.com/rvdende/cadrs", rev = "b2e8a1c5963bbe3bd665c3ea7fcbb76a8ac886b3" }
+nalgebra = "0.35"
+serde_json = "1"
+sha2 = "0.10"
+hex = "0.4"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[[bin]]
+name = "cadrs-headless"
+path = "src/main.rs"
